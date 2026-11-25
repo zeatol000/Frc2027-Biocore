@@ -1,5 +1,8 @@
 package org.team4153.core.hardware;
 
+/** The type of method that a motor uses for feedback.
+ * Usually, this will be absoluteEncoder or none.
+ */
 public enum MotorFeedback {
 	incrementalEncoder,
 	absoluteEncoder,

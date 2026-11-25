@@ -66,31 +66,37 @@ public record XBoxRecordingElement(
 
   public static XBoxRecordingElement from(Reader r) {
     try {
-      var self = new XBoxRecordingElement(
-        r.readLong(),
-        r.readFloat(),
-        r.readFloat(),
-        r.readFloat(),
-        r.readFloat(),
-        r.readFloat(),
-        r.readFloat(),
-        r.readBoolean(),
-        r.readBoolean(),
-        r.readBoolean(),
-        r.readBoolean(),
-        r.readBoolean(),
-        r.readBoolean(),
-        r.readBoolean(),
-        r.readBoolean(),
-        r.readBoolean(),
-        r.readBoolean(),
-        r.readBoolean(),
-        r.readBoolean(),
-        r.readBoolean(),
-        r.readBoolean(),
-        r.readBoolean()
-      );
-      r.done();
+      XBoxRecordingElement self = null;
+
+      try {
+        self = new XBoxRecordingElement(
+          r.readLong(),
+          r.readFloat(),
+          r.readFloat(),
+          r.readFloat(),
+          r.readFloat(),
+          r.readFloat(),
+          r.readFloat(),
+          r.readBoolean(),
+          r.readBoolean(),
+          r.readBoolean(),
+          r.readBoolean(),
+          r.readBoolean(),
+          r.readBoolean(),
+          r.readBoolean(),
+          r.readBoolean(),
+          r.readBoolean(),
+          r.readBoolean(),
+          r.readBoolean(),
+          r.readBoolean(),
+          r.readBoolean(),
+          r.readBoolean(),
+          r.readBoolean()
+        );
+      }
+      finally {
+        r.done();
+      }
       return self;
     }
     catch (IOException _) {

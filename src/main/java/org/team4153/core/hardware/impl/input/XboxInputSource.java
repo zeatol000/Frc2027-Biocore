@@ -7,7 +7,9 @@ import org.wpilib.driverstation.XboxController;
 import org.team4153.core.hardware.Controller;
 import org.team4153.core.mechanisms.input.InputSource;
 
-public class XboxInputSource extends InputSource implements Controller {
+/** Controller wrapper class for the {@link org.wpilib.driverstation.XboxController}.
+ */
+public class XboxInputSource implements InputSource, Controller {
 
 	public final int id;
 	public final int port;
@@ -31,11 +33,11 @@ public class XboxInputSource extends InputSource implements Controller {
 		this.controller = new XboxController(port);
 	}
 
-	protected XboxInputSource() {
-		id = -1;
-		port = -1;
-		name = "";
-		controller = null;
+	protected XboxInputSource(String name) {
+		this.id = -1;
+		this.port = -1;
+		this.name = name;
+		this.controller = null;
 	}
 
 

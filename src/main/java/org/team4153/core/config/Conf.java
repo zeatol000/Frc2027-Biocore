@@ -7,23 +7,26 @@ import com.typesafe.config.ConfigFactory;
 
 import org.team4153.core.hardware.Hardware;
 
-/** The HOCON configuration represented in static fields  */
+/** The HOCON configuration class  */
 public class Conf {
-	/** The underlying [[com.typesafe.config.Config]]. */
+	/** The underlying {@link com.typesafe.config.Config}. */
 	public static final Config config;
 
-	public static final List<? extends Config>
-		can,
-		input;
-
+	/** How big the {@link org.team4153.core.hardware.Hardware#hardware} array
+	 * should be.
+	 */
+	public static final int hardwareArraySize;
 
 
 	static {
 		config = ConfigFactory.load();
 
-		can = config.getConfigList("can");
-		input = config.getConfigList("input");
+		List<? extends Config>
+			can = config.getConfigList("can"),
+			input = config.getConfigList("input");
 
+		// IMPORTANT!! load the hardware array size before touching the Hardware class.
+		// if you don't do this, the hardware array will be created as a 0-element array!
 		if (config.hasPath("hardwareArraySize"))
 			hardwareArraySize = config.getInt("hardwareArraySize");
 		else
@@ -32,7 +35,4 @@ public class Conf {
 		can.forEach(Hardware::unsafeMakeHardware);
 		input.forEach(Hardware::unsafeMakeHardware);
 	}
-
-
-	public static final int hardwareArraySize;
 }

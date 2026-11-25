@@ -1,4 +1,5 @@
 {
+  "HALProvider": {"Other Devices": {"SPARK MAX [0,7]": {"header": {"open": true}}}},
   "NTProvider": {"types": {
     "\/DriverStation": "DriverStation",
     "\/FMSInfo": "FMSInfo"

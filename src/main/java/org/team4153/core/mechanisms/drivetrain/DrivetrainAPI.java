@@ -10,6 +10,7 @@ import org.wpilib.math.kinematics.Kinematics;
 import org.wpilib.math.kinematics.Odometry;
 import org.wpilib.math.kinematics.Odometry3d;
 
+import org.team4153.core.mechanisms.MechanismHighLevel;
 import org.team4153.core.util.CMD;
 
 /** The class that connects inputs from the user (i.e., the controller) and
@@ -24,7 +25,7 @@ public abstract class DrivetrainAPI<
 	O  extends Odometry<?>,
 	O3 extends Odometry3d<?>,
 	HW extends DrivetrainHW<D, A, V, P, K, O, O3>
-> {
+> implements MechanismHighLevel {
 	public final HW drivetrain;
 
 	/** Suppliers of joystick inputs */

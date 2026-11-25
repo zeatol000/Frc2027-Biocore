@@ -35,10 +35,11 @@ public interface Motor extends Hardware, Output<Motor>, CAN<Motor> {
 
 	/** Internal method for assembling motors by config */
 	static Motor unsafeMakeMotor(Config self) {
-		String cls = self.getString("class").toLowerCase();
+		String cls = self.getString("class").trim().toLowerCase();
 
 		return switch (cls) {
 			case "sparkmax" -> new SparkMaxMotor(self);
+
 			default -> {
 				String msg = "Unknown motor type: "+cls+"\nCannot continue execution";
 				Prelog.error(msg);

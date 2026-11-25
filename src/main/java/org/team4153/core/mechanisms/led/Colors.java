@@ -1,6 +1,7 @@
 package org.team4153.core.mechanisms.led;
 
-public class Color {
+/** Bit-packing utilities for colors. */
+public class Colors {
 
 	/** Store RGBA as bytes and pack into an int */
 	public static int pack(

@@ -8,6 +8,8 @@ import org.wpilib.networktables.StructArrayTopic;
 import org.wpilib.networktables.StructPublisher;
 import org.wpilib.networktables.StructTopic;
 
+import org.team4153.core.mechanisms.MechanismLowLevel;
+
 /** Drivetrain hardware api.
  *
  * @param <D>		a module of the drivetrain, such as a swerve
@@ -26,7 +28,7 @@ public abstract class DrivetrainHW<
 	K  extends Kinematics<?, ?, ?>,
 	O  extends Odometry<?>,
 	O3 extends Odometry3d<?>
-> implements Mechanism {
+> implements Mechanism, MechanismLowLevel {
 
 	/** Maximum speed */
 	public final double maxSpeed, maxAngularSpeed;

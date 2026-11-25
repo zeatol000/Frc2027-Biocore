@@ -8,8 +8,6 @@ import org.team4153.core.BaseRobotContainer;
 import org.team4153.core.config.Conf;
 import org.team4153.core.config.Log;
 
-import org.wpilib.command3.*;
-
 /** The main class that handles hardware connection.
  * 
  */

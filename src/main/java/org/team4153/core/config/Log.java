@@ -22,19 +22,17 @@ import org.wpilib.command3.Mechanism;
 import org.team4153.core.config.Conf;
 import static org.team4153.core.config.Prelog.format;
 
-/** Preferred logging API over System.out, System.err, IO, or WPILib
- * Commands.print.
+/** Preferred logging API over System.out, System.err, or IO.
  *
  * Example:
- * Log.print("if this gets logged then the robot is about to explode")
+ * Log.error("if this gets logged then the robot is about to explode")
  */
 public class Log implements Command {
 	static {
 		Config c = Conf.config;
 
-		if(!c.hasPath("logging.mode") ||
-			c.getValue("logging.mode").valueType() != ConfigValueType.STRING
-		) {
+		if (!c.hasPath("logging.mode") ||
+			c.getValue("logging.mode").valueType() != ConfigValueType.STRING) {
 			logLevel = LogLevel.match;
 		}
 		else {
@@ -44,29 +42,28 @@ public class Log implements Command {
 		}
 
 
-		if(!c.hasPath("logging.file") ||
-			c.getValue("logging.file").valueType() != ConfigValueType.STRING
-		) {
+		if (!c.hasPath("logging.file") ||
+			c.getValue("logging.file").valueType() != ConfigValueType.STRING) {
 			logFile = null;
 		}
 		else {
 			String path = c.getString("logging.file");
 
-			if (!path.equalsIgnoreCase("none"))
+			if (!path.equalsIgnoreCase("none")) {
 				logFile = Paths.get(path);
-
-			else
+			}
+			else {
 				logFile = null;
+			}
 		}
 
 
-		if(!c.hasPath("logging.stack") ||
-			c.getValue("logging.stack").valueType() != ConfigValueType.NUMBER
-		) {
+		if (!c.hasPath("logging.stack") ||
+			c.getValue("logging.stack").valueType() != ConfigValueType.NUMBER) {
 			maxStack = c.getInt("logging.stack");
 		}
 		else {
-			maxStack = 8;
+			maxStack = 20;
 		}
 	}
 
@@ -199,22 +196,26 @@ public class Log implements Command {
 
 
 // INSTANCE
+	/// create a Log instance with a message
 	public Log(String message) {
 		this.message = message;
     this.fn = null;
 	}
 
+	/// create a Log instance with a function that produces a message
   public Log(Function<Coroutine, String> fn) {
     this.message = null;
     this.fn = fn;
   }
 
-	public final String message;
-  public final Function<Coroutine, String> fn;
+	/// the message to print. If null, then the function will set this
+	protected String message;
 
+	/// the function. will only be called if the message is null.
+  protected final Function<Coroutine, String> fn;
+
+	/// prints the message to the console, and log file if specified
 	public void run(Coroutine coroutine) {
-    String message = this.message;
-
     if (message == null) {
       if (fn == null) return; // should never happen
 
@@ -223,21 +224,16 @@ public class Log implements Command {
 
 		System.out.println(message);
 
-		if (logFile == null) {
-			return;
-		}
-
-		try {
-			Files.writeString(
-				logFile,
-				message,
-				StandardOpenOption.CREATE,
-				StandardOpenOption.APPEND
-			);
-		}
-		catch (IOException e) {}
-		finally {
-			coroutine.yield();
+		if (logFile != null) {
+			try {
+				Files.writeString(
+					logFile,
+					message,
+					StandardOpenOption.CREATE,
+					StandardOpenOption.APPEND
+				);
+			}
+			catch (IOException _) {}
 		}
 	}
 
@@ -251,7 +247,7 @@ public class Log implements Command {
 
 
 // LOG LEVEL
-	public static enum LogLevel {
+	public enum LogLevel {
 		match, pit, dev;
 
 		public static LogLevel fromString(String str) {

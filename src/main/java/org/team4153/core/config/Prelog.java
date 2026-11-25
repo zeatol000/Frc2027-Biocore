@@ -1,5 +1,6 @@
 package org.team4153.core.config;
 
+import static java.lang.System.out;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
@@ -15,11 +16,13 @@ import java.time.format.DateTimeFormatter;
  * -> Log class's static constructor runs
  * -> the Log static constructor tries to access logging fields in Conf.config
  * -> since the Conf static constructor has not finished, this accessing may
- *    be ignored (i'm not too sure how it works after this)
+ *    cause issues.
  * -> Logging can no longer happen.
  *
  * However with Prelog, it ignores the Conf class so static construction can
  * happen properly.
+ *
+ * 90% of the time, this will not happen.
  */
 public class Prelog {
 	public static final DateTimeFormatter format =
@@ -27,24 +30,24 @@ public class Prelog {
 
 	/** Log a raw message */
 	public static void print(String message) {
-		System.out.println(message);
+		out.println(message);
 	}
 
 	/** Log a message with info formatting */
 	public static void info(String message) {
 		message = "INF! " + LocalDateTime.now().format(format) + " " + message;
-		print(message);
+		out.println(message);
 	}
 
 	/** Log a message with warning formatting */
 	public static void warn(String message) {
 		message = "WRN! " + LocalDateTime.now().format(format) + " " + message;
-		print(message);
+		out.println(message);
 	}
 
 	/** Log a message with error formatting */
 	public static void error(String message) {
 		message = "ERR! " + LocalDateTime.now().format(format) + " " + message;
-		print(message);
+		out.println(message);
 	}
 }

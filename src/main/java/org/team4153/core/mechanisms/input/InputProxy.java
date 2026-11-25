@@ -11,7 +11,7 @@ import org.team4153.core.util.SDLController;
  * the field gets properly mutated, use the get and set methods, which are
  * marked synchronized.
  */
-public class InputProxy<T extends InputSource> implements SDLController {
+public class InputProxy<T extends InputSource> implements InputSource {
 	/** The InputSource to delegate to. */
 	public volatile T src;
 

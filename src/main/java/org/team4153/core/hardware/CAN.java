@@ -30,18 +30,18 @@ import org.wpilib.hardware.bus.CANPort;
  */
 public interface CAN<Self extends CAN<Self> & Hardware> {
 	/** The unique node id */
-	public abstract byte NODE_ID();
+	byte NODE_ID();
 
 	/** The unique bus id */
-	public abstract CANPort PORT();
+	CANPort PORT();
 
 
 	/** An array of all CAN elements. Generally, users shouldn't touch this. */
-	public static final CAN[] elements = new CAN[64];
+	CAN<?>[] elements = new CAN[64];
 
 
 	/** Pack a CAN id */
-	public static int pack(
+	static int pack(
 		byte type,				// 5
 		byte manufacturer,	// 8
 		byte apiClass,			// 6
@@ -70,29 +70,29 @@ public interface CAN<Self extends CAN<Self> & Hardware> {
 			nodeId;
 	}
 
-	public static byte getType(int can) {
+	static byte getType(int can) {
 		return (byte)( can >> 23 );
 	}
 
-	public static byte getManufacturer(int can) {
+	static byte getManufacturer(int can) {
 		return (byte)( (can >> 18) & 0xff );
 	}
 
-	public static byte getApiClass(int can) {
+	static byte getApiClass(int can) {
 		return (byte)( (can >> 10) & 0x3f );
 	}
 
-	public static byte getApiIndex(int can) {
+	static byte getApiIndex(int can) {
 		return (byte)( (can >> 6) & 0xf );
 	}
 
-	public static byte getNodeId(int can) {
+	static byte getNodeId(int can) {
 		return (byte)( can & 0x3f );
 	}
 
 
 	/** CAN device types. 5 bits (32 possible values) */
-	public static class types {
+	class types {
 		public static final byte
 			broadcastMessages = 0,
 			robotController = 1,
@@ -114,7 +114,7 @@ public interface CAN<Self extends CAN<Self> & Hardware> {
 	}
 
 	/** Manufacturers. 8 bits (256 possible values) */
-	public static class manufacturers {
+	class manufacturers {
 		public static final byte
 			broadcast = 0,
 			ni = 1,
@@ -142,7 +142,7 @@ public interface CAN<Self extends CAN<Self> & Hardware> {
 	}
 
 	/** API Grouping. 6 bits (64 possible values) */
-	public static class apiClass {
+	class apiClass {
 		public static final byte
 			voltageControlMode = 0,
 			speedControlMode = 1,
@@ -157,7 +157,7 @@ public interface CAN<Self extends CAN<Self> & Hardware> {
 	}
 
 	/** API Index. 4 bits (16 possible values) */
-	public static class apiIndex {
+	class apiIndex {
 		public static final byte
 			enableControl = 0,
 			disableControl = 1,
@@ -176,7 +176,7 @@ public interface CAN<Self extends CAN<Self> & Hardware> {
 	/** Broadcast messages are messages sent to all nodes by setting the device
 	 * type and manufacturer to 0. The API Class for broadcast messages is 0.
 	 */
-	public static class broadcastMessages {
+	class broadcastMessages {
 		public static final byte
 			disable = 0,
 			systemHalt = 1,

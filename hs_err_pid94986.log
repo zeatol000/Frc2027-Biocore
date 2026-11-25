@@ -1,0 +1,148 @@
+#
+# A fatal error has been detected by the Java Runtime Environment:
+#
+#  SIGSEGV (0xb) at pc=0x00007fc028584cf0, pid=94986, tid=94987
+#
+# JRE version: OpenJDK Runtime Environment Temurin-25.0.4.1+1 (25.0.4.1+1) (build 25.0.4.1+1-LTS)
+# Java VM: OpenJDK 64-Bit Server VM Temurin-25.0.4.1+1 (25.0.4.1+1-LTS, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, linux-amd64)
+# Problematic frame:
+# C  0x00007fc028584cf0
+#
+# Core dump will be written. Default location: Determined by the following: "/usr/lib/systemd/systemd-coredump %P %u %g %s %t %c %h %d %F %I" (alternatively, falling back to /home/zea/Projects/frc-2027/core.94986)
+#
+# If you would like to submit a bug report, please visit:
+#   https://github.com/adoptium/adoptium-support/issues
+# The crash happened outside the Java Virtual Machine in native code.
+# See problematic frame for where to report the bug.
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -agentlib:jdwp=transport=dt_socket,server=n,suspend=y,address=localhost:45957 -Djava.library.path=/home/zea/Projects/frc-2027/build/jni/release --add-opens=java.base/jdk.internal.vm=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --enable-native-access=ALL-UNNAMED -XX:+ShowCodeDetailsInExceptionMessages org.team4153.biocore.Main
+
+Host: Intel(R) Core(TM) Ultra 7 155U, 14 cores, 7G, Arch Linux
+Time: Sun Nov 22 17:46:21 2026 MST elapsed time: 531.185262 seconds (0d 0h 8m 51s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x00007fc02802d890):  JavaThread "main"      [_thread_in_native, id=94987, stack(0x00007fc02e300000,0x00007fc02e400000) (1024K)]
+
+Stack: [0x00007fc02e300000,0x00007fc02e400000],  sp=0x00007fc02e3fe628,  free space=1017k
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+C  0x00007fc028584cf0
+Java frames: (J=compiled Java code, j=interpreted, Vv=VM code)
+j  org.wpilib.hardware.hal.HAL.runMain()V+0
+j  org.wpilib.framework.RobotBase.startRobot(Ljava/util/function/Supplier;)V+88
+j  org.team4153.biocore.Main.main([Ljava/lang/String;)V+5
+v  ~StubRoutines::call_stub 0x00007fc017936fa4
+
+siginfo: si_signo: 11 (SIGSEGV), si_code: 2 (SEGV_ACCERR), si_addr: 0x00007fc028584cf0
+
+Registers:
+RAX=0x00007fc028584cf0, RBX=0x0000000000000000, RCX=0x00007fc028268510, RDX=0x0000000000000000
+RSP=0x00007fc02e3fe628, RBP=0x0000000000000000, RSI=0x0000000000000001, RDI=0x00007fc028269910
+R8 =0x0000000000000010, R9 =0x0000000000000000, R10=0x00007fbff0001eae, R11=0x0000000000000002
+R12=0x00007fc02e3fe6d0, R13=0x00007fc0285ea7b0, R14=0x00007fbfede48e40, R15=0x00007fc02e3fe6b0
+RIP=0x00007fc028584cf0, EFLAGS=0x0000000000010206, CSGSFS=0x002b000000000033, ERR=0x0000000000000015
+  TRAPNO=0x000000000000000e
+
+XMM[0]=0x0000000100010000 0x0000000000010001
+XMM[1]=0x0000000000000000 0x0000000100000001
+XMM[2]=0x0000000000000000 0x0000000000010000
+XMM[3]=0x0000000000000000 0x0000000000000000
+XMM[4]=0x0000000000000000 0x0000000000000000
+XMM[5]=0x0000000000000000 0x0000000000000001
+XMM[6]=0x0000000000000000 0x0000000043e60000
+XMM[7]=0x0000000000000000 0x000000003f258000
+XMM[8]=0x0000000000000000 0x0000000042920000
+XMM[9]=0x0000000000000000 0x3d6000003f210000
+XMM[10]=0x0000000000000000 0x000000003d600000
+XMM[11]=0x0000000000000000 0x0000000000000000
+XMM[12]=0x0000000000000000 0x0000000000000000
+XMM[13]=0x0000000000000000 0x0000000042a80000
+XMM[14]=0x0000000000000000 0x00000000427c0000
+XMM[15]=0x0000000000000000 0x0000000042980000
+  MXCSR=0x00001fa2
+
+
+Register to memory mapping:
+
+RAX=0x00007fc028584cf0 points into unknown readable memory: 0x00007fc0285ec0a0 | a0 c0 5e 28 c0 7f 00 00
+RBX=0x0 is null
+RCX=0x00007fc028268510 points into unknown readable memory: 0x000003cd00000001 | 01 00 00 00 cd 03 00 00
+RDX=0x0 is null
+RSP=0x00007fc02e3fe628 is pointing into the stack for thread: 0x00007fc02802d890
+RBP=0x0 is null
+RSI=0x0000000000000001 is an unknown value
+RDI=0x00007fc028269910 points into unknown readable memory: 0x00007fc0282df390 | 90 f3 2d 28 c0 7f 00 00
+R8 =0x0000000000000010 is an unknown value
+R9 =0x0 is null
+R10=0x00007fbff0001eae points into unknown readable memory: 00 00
+R11=0x0000000000000002 is an unknown value
+R12=0x00007fc02e3fe6d0 is pointing into the stack for thread: 0x00007fc02802d890
+R13=0x00007fc0285ea7b0 points into unknown readable memory: 0x00007fc0283070f0 | f0 70 30 28 c0 7f 00 00
+R14=0x00007fbfede48e40: _ZN3wpi3gui8gContextE+0x0000000000000000 in /home/zea/Projects/frc-2027/build/jni/release/libhalsim_gui.so at 0x00007fbfeca00000
+R15=0x00007fc02e3fe6b0 is pointing into the stack for thread: 0x00007fc02802d890
+
+Top of Stack: (sp=0x00007fc02e3fe628)
+0x00007fc02e3fe628:   00007fbfecc3c207 3f90f7813c900000   ...........<...?
+0x00007fc02e3fe638:   00007fc028326860 0000000000000001   `h2(............
+0x00007fc02e3fe648:   8000000000000001 0000000000000000   ................
+0x00007fc02e3fe658:   0000000500000000 0000000000000000   ................
+0x00007fc02e3fe668:   0000000000000000 40c06c2e7b82a061   ........a..{.l.@
+0x00007fc02e3fe678:   00007fc02e3fe754 0000000000000002   T.?.............
+0x00007fc02e3fe688:   000003cd00000006 000000000000046a   ........j.......
+0x00007fc02e3fe698:   0000000000000000 0000000000000000   ................
+0x00007fc02e3fe6a8:   0000000000000000 00007fc0283c1ad0   ..........<(....
+0x00007fc02e3fe6b8:   0000000000000000 0000000000000008   ................
+0x00007fc02e3fe6c8:   00007fc02802d890 00007fc000007f00   ...(............
+0x00007fc02e3fe6d8:   0000007b9fcd2163 fffffffffffffff8   c!..{...........
+0x00007fc02e3fe6e8:   00007fbfed1b0f49 0000000000000001   I...............
+0x00007fc02e3fe6f8:   0000000000000001 fffffffffffffff8   ................
+0x00007fc02e3fe708:   0000000000000001 fffffffffffffff8   ................
+0x00007fc02e3fe718:   00007fbfed1c78a4 00007fc028314bf0   .x.......K1(....
+0x00007fc02e3fe728:   00007fc0285ea7b0 0000000000000001   ..^(............
+0x00007fc02e3fe738:   0000000000000f3c 0000000000000000   <...............
+0x00007fc02e3fe748:   2e8fd80a50e95600 00007fc0283c1ad0   .V.P......<(....
+0x00007fc02e3fe758:   0000000000000000 3f0ccccd3ee66666   ........ff.>...?
+0x00007fc02e3fe768:   3f8000003f19999a 0000000000000001   ...?...?........
+0x00007fc02e3fe778:   0000000000000000 0000000000000000   ................
+0x00007fc02e3fe788:   0000000000000000 0000000000000000   ................
+0x00007fc02e3fe798:   0000000000000000 0000000000000000   ................
+0x00007fc02e3fe7a8:   0000000000000000 0000000000000000   ................
+0x00007fc02e3fe7b8:   0000000000000000 0000000000000000   ................
+0x00007fc02e3fe7c8:   0000000000000000 00007fbfe4414890   .........HA.....
+0x00007fc02e3fe7d8:   00007fbfe4414890 00007fc02e3fe868   .HA.....h.?.....
+0x00007fc02e3fe7e8:   0000000000000000 00007fbfe4414890   .........HA.....
+0x00007fc02e3fe7f8:   00007fc02e3fe880 00007fc02802d890   ..?........(....
+0x00007fc02e3fe808:   00007fbfecb911c9 000000000000010b   ................
+0x00007fc02e3fe818:   00007fc017946112 fffffffffffffff7   .a..............
+
+Instructions: (pc=0x00007fc028584cf0)
+  0x00007fc028584bf0:   ff ff ff 7f 00 00 55 3f 55 00 00 00 00 00 00 00
+  0x00007fc028584c00:   00 00 00 00 c0 7f 00 00 90 34 5d 28 c0 7f 00 00
+  0x00007fc028584c10:   00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x00007fc028584c20:   d0 4b 58 28 c0 7f 00 00 1d 00 00 00 00 00 00 00
+  0x00007fc028584c30:   1d 00 00 00 00 00 00 00 e0 33 5d 28 c0 7f 00 00
+  0x00007fc028584c40:   50 4c 58 28 c0 7f 00 00 75 00 00 00 00 00 00 00
+  0x00007fc028584c50:   06 00 00 00 c0 7f 00 00 38 00 00 28 c0 7f 00 00
+  0x00007fc028584c60:   70 4c 58 28 c0 7f 00 00 00 00 00 00 00 00 00 00
+  0x00007fc028584c70:   00 00 06 00 e6 e6 e6 ff 00 02 5f 28 c0 7f 00 00
+  0x00007fc028584c80:   03 00 06 00 00 00 00 00 98 4c 58 28 c0 7f 00 00
+  0x00007fc028584c90:   00 00 00 00 00 00 00 00 00 57 5d 28 c0 7f 00 00
+  0x00007fc028584ca0:   04 00 02 00 00 00 86 42 01 7f 56 28 c0 7f 00 00
+  0x00007fc028584cb0:   ff ff ff 7f 6d 8f 90 41 31 01 00 00 00 00 00 00
+  0x00007fc028584cc0:   f0 56 56 28 c0 7f 00 00 58 01 00 28 c0 7f 00 00
+  0x00007fc028584cd0:   6f 6e 5b 31 31 5d 00 00 01 00 00 00 00 00 00 00
+  0x00007fc028584ce0:   30 00 00 00 00 00 00 00 81 00 00 00 00 00 00 00
+=>0x00007fc028584cf0:   a0 c0 5e 28 c0 7f 00 00 40 4b 58 28 c0 7f 00 00
+  0x00007fc028584d00:   00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x00007fc028584d10:   40 4d 58 28 c0 7f 00 00 1d 00 00 00 00 00 00 00
+  0x00007fc028584d20:   1d 00 00 00 00 00 00 00 60 29 5a 28 c0 7f 00 00
+  0x00007fc028584d30:   50 4b 58 28 c0 7f 00 00 31 00 00 00 00 00 00 00
+  0x00007fc028584d40:   60 bf 5e 28 c0 7f 00 00 58 00 00 28 c0 7f 00 00
+  0x00007fc028584d50:   46 6f 6c 6c 6f 77 20 4c 65 61 64 65 72 00 00 00
+  0x00007fc028584d60:   b0 00 00 00 00 00 00 00 44 00 00 00 00 00 00 00
+  0x00007fc028584d70:   b0 4d 58 28 c0 7f 00 00 c0 4d 58 28 c0 7f 00 00
+  0x00007fc028584d80:   c0 4d 58 28 c0 7f 00 00 50 50 00 e8 bf 7f 00 00
+  0x00007fc028584d90:   58 50 00 e8 bf 7f 00 00 58 50 00 e8 bf 7f

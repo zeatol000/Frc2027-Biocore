@@ -10,6 +10,7 @@ import org.team4153.core.config.fromconfig.SwerveUtils;
 import org.team4153.core.hardware.Hardware;
 import org.team4153.core.mechanisms.drivetrain.SwerveDrivetrainAPI;
 import org.team4153.core.mechanisms.input.InputProxy;
+import org.team4153.core.mechanisms.input.InputSource;
 import org.team4153.core.hardware.impl.input.XboxInputSource;
 
 /** Default implementation of a robot container.
@@ -18,14 +19,14 @@ import org.team4153.core.hardware.impl.input.XboxInputSource;
  * calls commands on the container.
  *
  * Why we do this instead of having one huge class is straightforward: so you don't
- * have a 5-thousand-line file that is a nightmare to debug.
+ * have a 5-thousand-line file, which are nightmares to debug.
  */
 public class BaseRobotContainer implements RobotContainer {
 	//public static final String RECORDING_FILE = "recording.csv";
 
-	public final XboxInputSource controller;
+	public final InputSource controller;
 	//public final LiveDriverInputSource liveInputs;
-	public final InputProxy<XboxInputSource> inputs;
+	public final InputProxy<?> inputs;
 
 	//public final InputRecorder recorder;
 
@@ -36,7 +37,7 @@ public class BaseRobotContainer implements RobotContainer {
 
 	public BaseRobotContainer() {
 		int controllerId = Conf.config.getInt("drivetrain.inputId");
-		controller = (XboxInputSource) Hardware.hardware[controllerId];
+		controller = (InputSource) Hardware.hardware[controllerId];
 
 		inputs = new InputProxy<>(controller);
 

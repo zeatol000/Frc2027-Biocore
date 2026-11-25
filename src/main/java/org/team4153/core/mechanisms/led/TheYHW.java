@@ -4,9 +4,10 @@ import org.wpilib.command3.Mechanism;
 import org.wpilib.hardware.led.*;
 
 import static org.team4153.core.config.Conf.config;
+import org.team4153.core.mechanisms.MechanismLowLevel;
 
-// the giant led Y that is on almost every bot
-public class TheYHW implements Mechanism {
+/** The giant led Y that is on almost every bot */
+public class TheYHW implements Mechanism, MechanismLowLevel {
   /*
    * LED Strip Lengths
    * Climber: 28in/103 LED's

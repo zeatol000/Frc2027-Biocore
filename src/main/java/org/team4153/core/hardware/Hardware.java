@@ -51,11 +51,12 @@ public interface Hardware {
 			throw new ConfigException.Generic(msg);
 		}
 
-		String type = cfg.getString("type").toLowerCase();
+		String type = cfg.getString("type").trim().toLowerCase();
 
 		Hardware el = switch (type) {
-			case "motor" -> Motor.unsafeMakeMotor(cfg);
+			case "motor" 			-> Motor.unsafeMakeMotor(cfg);
 			case "controller" -> Controller.unsafeMakeController(cfg);
+
 			default -> {
 				String msg = "Unknown hardware type: "+type;
 				Prelog.error(msg);
