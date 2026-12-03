@@ -3,9 +3,10 @@ package org.team4153.core.hardware;
 import com.typesafe.config.Config;
 import com.typesafe.config.ConfigException;
 
-import org.team4153.core.hardware.impl.motor.SparkMaxMotor;
 import org.wpilib.math.geometry.Rotation2d;
 
+import org.team4153.core.hardware.impl.motor.SparkMaxMotor;
+import org.team4153.core.hardware.impl.motor.PWMSparkMaxMotor;
 import org.team4153.core.config.Prelog;
 
 /** Physical motors attached to the CAN system.
@@ -13,7 +14,7 @@ import org.team4153.core.config.Prelog;
  * Note: for computation times, we use floats for rotation angles such as
  * encoder offsets. But we use doubles for large values such as speed.
  */
-public interface Motor extends Hardware, Output<Motor>, CAN<Motor> {
+public interface Motor extends Hardware, Output<Motor> {
 	/** Encoder offsets. Set to 0 if the motor is used for movement instead of
 	 * specific rotation.
 	 */
@@ -22,15 +23,9 @@ public interface Motor extends Hardware, Output<Motor>, CAN<Motor> {
 	/** Is this motor used for rotation instead of general power? */
 	boolean isRotation();
 
-
-	/** Get a motor by its CAN id, or null if it doesn't exist or isn't a motor */
-	static Motor getByCan(byte canId) {
-		if (CAN.elements[canId] instanceof Motor m)
-			return m;
-
-		else
-			return null;
-	}
+  default String TYPE() {
+    return "motor";
+  }
 
 
 	/** Internal method for assembling motors by config */
@@ -39,6 +34,7 @@ public interface Motor extends Hardware, Output<Motor>, CAN<Motor> {
 
 		return switch (cls) {
 			case "sparkmax" -> new SparkMaxMotor(self);
+      case "pwmsparkmax" -> new PWMSparkMaxMotor(self);
 
 			default -> {
 				String msg = "Unknown motor type: "+cls+"\nCannot continue execution";
@@ -50,8 +46,11 @@ public interface Motor extends Hardware, Output<Motor>, CAN<Motor> {
 		//return el;
 	}
 
-	/** Set the current speed. Power motors */
-	void run(double speed);
+	/** Set the current throttle. Power motors */
+	void throttle(double speed);
+
+  /** Set the voltage of the motor */
+  void voltage(double voltage);
 
 	/** ???. Power motors */
 	double distance();
@@ -70,6 +69,9 @@ public interface Motor extends Hardware, Output<Motor>, CAN<Motor> {
 
 	/** Get the current speed. Either power or rotation */
 	double speed();
+
+  /** Get the current voltage */
+  double voltage();
 
 	/* Get the current acceleration. Either power or rotation *
 	double acc();*/

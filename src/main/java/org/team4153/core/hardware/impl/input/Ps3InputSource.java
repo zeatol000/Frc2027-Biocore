@@ -279,6 +279,10 @@ public class Ps3InputSource
     return port;
   }
 
+  public String CLASS() {
+    return "PS3";
+  }
+
   public GenericHID getHID() {
     return hid;
   }

@@ -25,6 +25,12 @@ public interface Hardware {
 	 */
 	String NAME();
 
+  /** The type of hardware */
+  String TYPE();
+
+  /** The implementation of the {@link #TYPE}. */
+  String CLASS();
+
 
 
 	/** All hardware by ids */

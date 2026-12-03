@@ -21,6 +21,7 @@ import org.wpilib.command3.Mechanism;
 
 import org.team4153.core.config.Conf;
 import static org.team4153.core.config.Prelog.format;
+import static org.team4153.core.config.Prelog.now;
 
 /** Preferred logging API over System.out, System.err, or IO.
  *
@@ -111,7 +112,7 @@ public class Log implements Command {
 	public static void dev(String message) {
 		if (logLevel != LogLevel.dev) return;
 
-		message = "DEV " + LocalDateTime.now().format(format) + " " + message;
+		message = "DEV " + now() + " " + message;
 		print(message);
 
 	}
@@ -120,34 +121,34 @@ public class Log implements Command {
 	public static void pit(String message) {
 		if (logLevel == LogLevel.match) return;
 
-		message = "PIT " + LocalDateTime.now().format(format) + " " + message;
+		message = "PIT " + now() + " " + message;
 		print(message);
 	}
 
 	/** Log a message with info formatting */
 	public static void info(String message) {
-		message = "INF " + LocalDateTime.now().format(format) + " " + message;
+		message = "INF " + now() + " " + message;
 		print(message);
 	}
 
 	/** Log a message with warning formatting */
 	public static void warn(String message) {
-		message = "WRN " + LocalDateTime.now().format(format) + " " + message;
+		message = "WRN " + now() + " " + message;
 		print(message);
 	}
 
 	/** Log a message with error formatting */
 	public static void error(String message) {
-		message = "ERR " + LocalDateTime.now().format(format) + " " + message;
+		message = "ERR " + now() + " " + message;
 		print(message);
 	}
 
 	/** Log a message with error formatting and an exception */
-	public static void error(String message, Throwable e) { print((c) -> {
+	public static void error(String message, Throwable e) {
 		StringBuilder sb = new StringBuilder();
 
 		sb.append("ERR ")
-			.append(LocalDateTime.now().format(format))
+			.append(now())
 			.append(' ')
 			.append(message)
 			.append('\n');
@@ -191,8 +192,8 @@ public class Log implements Command {
       }
     }
 
-    return sb.toString();
-  });}
+    print(sb.toString());
+  }
 
 
 // INSTANCE

@@ -3,21 +3,27 @@ package org.team4153.core.mechanisms.drivetrain;
 import java.util.function.DoubleSupplier;
 
 import org.wpilib.math.controller.PIDController;
+import org.wpilib.math.filter.SlewRateLimiter;
 import org.wpilib.math.kinematics.*;
 
 import static org.team4153.core.config.Conf.config;
 import org.team4153.core.config.Log;
 
 public class SwerveDrivetrainAPI extends DrivetrainAPI<
-  SwerveModule,
-  SwerveModuleAcceleration,
-  SwerveModuleVelocity,
-  SwerveModulePosition,
+  SwerveModuleAcceleration[],
+  SwerveModuleVelocity[],
+  SwerveModulePosition[],
   SwerveDriveKinematics,
   SwerveDriveOdometry,
   SwerveDriveOdometry3d,
   SwerveDrivetrainHW
-  > {
+> {
+
+  /** Suppliers of joystick inputs */
+  public final DoubleSupplier xSupplier, ySupplier, omegaSupplier, triggerSupplier;
+
+  /** Limiters of joystick inputs */
+  public final SlewRateLimiter xLimiter, yLimiter, turnLimiter;
 
   public final boolean boostEnabled;
 
@@ -44,10 +50,6 @@ public class SwerveDrivetrainAPI extends DrivetrainAPI<
           ? config.getDouble("drivetrain.pid.kd")
           : 0
       ),
-      xSupplier,
-      ySupplier,
-      omegaSupplier,
-      triggerSupplier,
       config.hasPath("drivetrain.maxAcceleration")
         ? config.getDouble("drivetrain.maxAcceleration")
         : 5,
@@ -55,6 +57,15 @@ public class SwerveDrivetrainAPI extends DrivetrainAPI<
         ? config.getDouble("drivetrain.maxAngularAcceleration")
         : 10
     );
+
+    this.xSupplier = xSupplier;
+    this.ySupplier = ySupplier;
+    this.omegaSupplier = omegaSupplier;
+    this.triggerSupplier = triggerSupplier;
+
+    this.xLimiter = new SlewRateLimiter(maxAcceleration);
+    this.yLimiter = new SlewRateLimiter(maxAcceleration);
+    this.turnLimiter = new SlewRateLimiter(maxAngularAcceleration);
 
     boostEnabled = config.hasPath("drivetrain.boost")
       && config.getBoolean("drivetrain.boost");
@@ -81,7 +92,7 @@ public class SwerveDrivetrainAPI extends DrivetrainAPI<
 
     ChassisVelocities cv = new ChassisVelocities(xSpeed, ySpeed, oSpeed);
 
-    drivetrain.chassisVelocitiesPublisher.set(cv);
+    //drivetrain.chassisVelocitiesPublisher.set(cv);
 
     SwerveModuleVelocity velocities[] = kinematics.toSwerveModuleVelocities(cv);
     drivetrain.setDesiredVelocities(velocities);

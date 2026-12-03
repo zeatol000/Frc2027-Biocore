@@ -1,12 +1,8 @@
 package org.team4153.core.mechanisms.drivetrain;
 
 import org.wpilib.math.geometry.Rotation2d;
-import org.wpilib.math.kinematics.SwerveModuleAcceleration;
 import org.wpilib.math.kinematics.SwerveModulePosition;
 import org.wpilib.math.kinematics.SwerveModuleVelocity;
-import org.wpilib.math.kinematics.SwerveDriveKinematics;
-import org.wpilib.math.kinematics.SwerveDriveOdometry;
-import org.wpilib.math.kinematics.SwerveDriveOdometry3d;
 //import org.wpilib.smartdashboard.SmartDashboard;
 
 import org.team4153.core.hardware.Motor;
@@ -42,7 +38,7 @@ public class SwerveModule {
 		float angle = (float) vel.angle.getRadians();
 		double speed = vel.velocity / maxSpeedMPS;
 		rotation.rotate(angle);
-		power.run(speed);
+		power.throttle(speed);
 	}
 
 	public SwerveModulePosition pos() {

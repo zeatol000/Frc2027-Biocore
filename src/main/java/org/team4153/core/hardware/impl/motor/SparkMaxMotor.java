@@ -16,13 +16,14 @@ import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.math.geometry.Rotation2d;
 //import org.wpilib.wpilibj.smartdashboard.SmartDashboard;
 
+import org.team4153.core.hardware.CAN;
 import org.team4153.core.hardware.Motor;
 import org.team4153.core.hardware.MotorFeedback;
 import org.team4153.core.util.MathUtils;
 
 /** SparkMax motors https://codedocs.revrobotics.com/java/com/revrobotics/spark/sparkmax
  */
-public class SparkMaxMotor extends SparkMax implements Motor {
+public class SparkMaxMotor extends SparkMax implements Motor, CAN<SparkMaxMotor> {
 	protected final byte nodeId;
 	protected final CANPort port;
 	protected final int id;
@@ -132,10 +133,15 @@ public class SparkMaxMotor extends SparkMax implements Motor {
 
 
 // Power motor methods
-	public final void run(double speed) {
+	public final void throttle(double speed) {
 		speed = MathUtils.clamp(speed, -1, 1);
 		setThrottle(speed);
 	}
+
+  public final void voltage(double voltage) {
+    voltage = MathUtils.clamp(voltage, -12, 12);
+    setVoltage(voltage);
+  }
 
 	public final double speed() {
 		return getThrottle();
@@ -165,6 +171,10 @@ public class SparkMaxMotor extends SparkMax implements Motor {
 		controller.setSetpoint(setpoint - eOffset, ControlType.kPosition);
 	}
 
+  public final double voltage() {
+    return getBusVoltage().get();
+  }
+
 
 
 
@@ -184,6 +194,10 @@ public class SparkMaxMotor extends SparkMax implements Motor {
 	public final String NAME() {
 		return name;
 	}
+
+  public String CLASS() {
+    return "SparkMAX";
+  }
 
 	public final float encoderOffset() {
 		return eOffset;

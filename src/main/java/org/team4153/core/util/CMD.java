@@ -6,7 +6,9 @@ import java.util.Set;
 import org.wpilib.command3.*;
 
 /** Command V3 utilities */
-public class CMD {
+public final class CMD {
+  private CMD() {}
+
   /** Empty Set of Mechanisms */
   public static final Set<Mechanism> emptyRequirements = Set.of();
 

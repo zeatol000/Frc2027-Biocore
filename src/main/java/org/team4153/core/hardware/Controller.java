@@ -18,6 +18,11 @@ public interface Controller
 	/** The port of which this controller resides */
 	int PORT();
 
+  default String TYPE() {
+    return "controller";
+  }
+
+
 	/*static Controller getBy(byte canId) {
 		if (CAN.elements[canId] instanceof Controller c)
 			return c;

@@ -1,6 +1,7 @@
 package org.team4153.core.util;
 
-public class MathUtils {
+public final class MathUtils {
+  private MathUtils() {}
 
 	/** Hold a float value between a minimum and maximum */
 	public static float clamp(float value, float min, float max) {

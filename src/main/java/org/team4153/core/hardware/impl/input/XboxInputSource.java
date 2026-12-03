@@ -166,4 +166,8 @@ public class XboxInputSource implements InputSource, Controller {
 	public int PORT() {
 		return port;
 	}
+
+  public String CLASS() {
+    return "XBox";
+  }
 }

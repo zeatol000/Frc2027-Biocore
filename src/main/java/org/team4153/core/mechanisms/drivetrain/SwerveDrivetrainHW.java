@@ -13,28 +13,25 @@ import org.wpilib.networktables.NetworkTableInstance;
 import org.team4153.core.config.Conf;
 import org.team4153.core.hardware.Hardware;
 import org.team4153.core.hardware.Motor;
-import org.team4153.core.mechanisms.drivetrain.DrivetrainHW;
-import org.team4153.core.mechanisms.drivetrain.SwerveModule;
 
 /** Swerve drivetrain hardware api. */
 public class SwerveDrivetrainHW extends DrivetrainHW<
-	SwerveModule,
-	SwerveModuleAcceleration,
-	SwerveModuleVelocity,
-	SwerveModulePosition,
+	SwerveModuleAcceleration[],
+	SwerveModuleVelocity[],
+	SwerveModulePosition[],
 	SwerveDriveKinematics,
 	SwerveDriveOdometry,
 	SwerveDriveOdometry3d
 > {
 	// The swerve modules
 	/** Front left swerve */
-	public final SwerveModule fl;
+	protected final SwerveModule fl;
 	/** Front right swerve */
-	public final SwerveModule fr;
+	protected final SwerveModule fr;
 	/** Back left swerve */
-	public final SwerveModule bl;
+	protected final SwerveModule bl;
 	/** Back right swerve */
-	public final SwerveModule br;
+	protected final SwerveModule br;
 
 
 	// construct by config
@@ -88,7 +85,6 @@ public class SwerveDrivetrainHW extends DrivetrainHW<
 		);
 
 		this(max, maxRot, fl, fr, bl, br);
-
 	}
 
 	// construct by parameters
@@ -101,12 +97,12 @@ public class SwerveDrivetrainHW extends DrivetrainHW<
 		SwerveModule br
 	) {
 		super(
-			NetworkTableInstance
+			/*NetworkTableInstance
 				.getDefault()
 				.getStructArrayTopic(
 					"/SmartDashboard/SwerveVelocity",
 					SwerveModuleVelocity.struct
-				),
+				),*/
 
 			maxSpeed,
 			maxAngularSpeed

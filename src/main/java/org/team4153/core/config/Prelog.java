@@ -4,9 +4,11 @@ import static java.lang.System.out;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-/** Logging utilities that do not interact with the config. This is to allow
- * for simple message reporting before the config's static constructor has been
- * invoked as accessing static fields without it causes issues.
+/** Logging utilities that do not interact with the config. This class puts an
+ * extra '!' after the format to mark that it was not printed with the nomral
+ * Log class. This is to allow for simple message reporting before the config's
+ * static constructor has been invoked as accessing static fields without it
+ * causes issues.
  *
  * Eg:
  * robot accesses Conf for the first time
@@ -24,9 +26,15 @@ import java.time.format.DateTimeFormatter;
  *
  * 90% of the time, this will not happen.
  */
-public class Prelog {
+public final class Prelog {
+  private Prelog() {}
+
 	public static final DateTimeFormatter format =
-		DateTimeFormatter.ofPattern("yyyy-MM-dd/HH:mm:ss.S"); // S for fraction-of-second or n for nano-of-second.
+		DateTimeFormatter.ofPattern("yyyy-MM-dd/HH:mm:ss.n"); // S for fraction-of-second or n for nano-of-second.
+
+  public static String now() {
+    return LocalDateTime.now().format(format);
+  }
 
 	/** Log a raw message */
 	public static void print(String message) {
@@ -35,19 +43,19 @@ public class Prelog {
 
 	/** Log a message with info formatting */
 	public static void info(String message) {
-		message = "INF! " + LocalDateTime.now().format(format) + " " + message;
+		message = "INF! " + now() + " " + message;
 		out.println(message);
 	}
 
 	/** Log a message with warning formatting */
 	public static void warn(String message) {
-		message = "WRN! " + LocalDateTime.now().format(format) + " " + message;
+		message = "WRN! " + now() + " " + message;
 		out.println(message);
 	}
 
 	/** Log a message with error formatting */
 	public static void error(String message) {
-		message = "ERR! " + LocalDateTime.now().format(format) + " " + message;
+		message = "ERR! " + now() + " " + message;
 		out.println(message);
 	}
 }

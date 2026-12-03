@@ -12,7 +12,6 @@ import org.team4153.core.mechanisms.MechanismLowLevel;
 
 /** Drivetrain hardware api.
  *
- * @param <D>		a module of the drivetrain, such as a swerve
  * @param <A>		data that determines the acceleration of a module
  * @param <V>   data that determines the velocity of a module
  * @param <P>		data that determines the position of a module
@@ -21,7 +20,6 @@ import org.team4153.core.mechanisms.MechanismLowLevel;
  * @param <O3>	the odometry 3d class
  */
 public abstract class DrivetrainHW<
-	D,
 	A,
 	V,
 	P,
@@ -41,51 +39,51 @@ public abstract class DrivetrainHW<
 	//		ChassisAccelerations.struct
 	//	);
 
-	protected final StructTopic<ChassisVelocities> chassisVelocitiesTopic =
+	/*protected final StructTopic<ChassisVelocities> chassisVelocitiesTopic =
 		NetworkTableInstance
 		.getDefault()
 		.getStructTopic(
 			"/SmartDashboard/ChassisVelocityActual",
 			ChassisVelocities.struct
-		);
+		);*/
 
 	//protected final StructPublisher<ChassisAccelerations> chassisAccelerationsPublisher =
 	//	chassisAccelerationsTopic.publish();
 
-	protected final StructPublisher<ChassisVelocities>	chassisVelocitiesPublisher =
-		chassisVelocitiesTopic.publish();
+	//protected final StructPublisher<ChassisVelocities>	chassisVelocitiesPublisher =
+	//	chassisVelocitiesTopic.publish();
 
 
-	protected final StructArrayTopic<V>			velocityTopic;
-	protected final StructArrayPublisher<V>	velocityPublisher;
+	//protected final StructArrayTopic<V>			velocityTopic;
+	//protected final StructArrayPublisher<V>	velocityPublisher;
 	//protected final StructArrayTopic<A>			accelerationTopic;
 	//protected final StructArrayPublisher<A>	accelerationPublisher;
 
 
 	public DrivetrainHW(
-		StructArrayTopic<V> velocityTopic,
+		//StructArrayTopic<V> velocityTopic,
 		//StructArrayTopic<A> accelerationTopic,
 		double maxSpeed,
 		double maxAngularSpeed
 	) {
 		this.maxSpeed = maxSpeed;
 		this.maxAngularSpeed = maxAngularSpeed;
-		this.velocityTopic = velocityTopic;
-		this.velocityPublisher = velocityTopic.publish();
+		//this.velocityTopic = velocityTopic;
+		//this.velocityPublisher = velocityTopic.publish();
 		//this.accelerationTopic = accelerationTopic;
 		//this.accelerationPublisher = accelerationTopic.publish();
 	}
 
 
 	/** Set the desired velocities of all drive modules */
-	public abstract void setDesiredVelocities(V[] velocities);
+	public abstract void setDesiredVelocities(V velocities);
 	
 	/** Return the current positions of all drive modules */
-	public abstract P[] positions();
+	public abstract P positions();
 
 	/** Return the current velocities of all drive modules */
-	public abstract V[] velocities();
+	public abstract V velocities();
 
 	/* Return the current accelerations of all drive modules *
-	public abstract A[] accelerations();*/
+	public abstract A accelerations();*/
 }
