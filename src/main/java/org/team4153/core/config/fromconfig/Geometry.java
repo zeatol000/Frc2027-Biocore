@@ -1,42 +1,42 @@
 package org.team4153.core.config.fromconfig;
 
-import com.typesafe.config.Config;
-import com.typesafe.config.ConfigValueType;
-
 import org.wpilib.math.geometry.*;
 import org.wpilib.math.linalg.*;
 import org.wpilib.math.numbers.*;
 import org.wpilib.units.measure.*;
 
+import org.team4153.core.config.*;
+import org.team4153.core.config.ConfigValue.*;
+
 public class Geometry {
 
 
 
-  public static Pose2d pose2dFrom(Config cfg) {
+  public static Pose2d pose2dFrom(ConfigObject cfg) {
     // (double x, double y, Rotation2d rotation)
     // (Translation2d translation, Rotation2d rotation)
     // (Matrix<N3, N3> matrix)
     // (Distance x, Distance y, Rotation2d rotation)
 
     if (cfg.hasPath("x")) {
-      if (cfg.getValue("x").valueType() == ConfigValueType.NUMBER) {
+      if (cfg.get("x").isNumber()) {
         double x = cfg.getDouble("x");
         double y = cfg.getDouble("y");
-        Rotation2d rotation = rotation2dFrom(cfg.getConfig("rotation"));
+        Rotation2d rotation = rotation2dFrom(cfg.getObject("rotation"));
 
         return new Pose2d(x, y, rotation);
       }
-      else { //if (cfg.getValue("x").valueType() == ConfigValueType.OBJECT)
-        Distance x = Units.distanceFrom(cfg.getConfig("x"));
-        Distance y = Units.distanceFrom(cfg.getConfig("y"));
-        Rotation2d rotation = rotation2dFrom(cfg.getConfig("rotation"));
+      else { //if (cfg.get("x").isObject())
+        Distance x = Units.distanceFrom(cfg.getObject("x"));
+        Distance y = Units.distanceFrom(cfg.getObject("y"));
+        Rotation2d rotation = rotation2dFrom(cfg.getObject("rotation"));
 
         return new Pose2d(x, y, rotation);
       }
     }
     else if (cfg.hasPath("translation")) {
-      Translation2d translation = translation2dFrom(cfg.getConfig("translation"));
-      Rotation2d rotation = rotation2dFrom(cfg.getConfig("rotation"));
+      Translation2d translation = translation2dFrom(cfg.getObject("translation"));
+      Rotation2d rotation = rotation2dFrom(cfg.getObject("rotation"));
 
       return new Pose2d(translation, rotation);
     }
@@ -48,7 +48,7 @@ public class Geometry {
     else return new Pose2d();
   }
 
-  public static Rotation2d rotation2dFrom(Config cfg) {
+  public static Rotation2d rotation2dFrom(ConfigObject cfg) {
     // (double value)
     // (double x, double y)
     // (Matrix<N2, N2> rotationMatrix)
@@ -64,7 +64,7 @@ public class Geometry {
       return new Rotation2d(x, y);
     }
     else if (cfg.hasPath("angle")) {
-      Angle angle = Units.angleFrom(cfg.getConfig("angle"));
+      Angle angle = Units.angleFrom(cfg.getObject("angle"));
 
       return new Rotation2d(angle);
     }
@@ -76,29 +76,29 @@ public class Geometry {
     else return new Rotation2d();
   }
 
-  public static Translation2d translation2dFrom(Config cfg) {
+  public static Translation2d translation2dFrom(ConfigObject cfg) {
     // (double x, double y)
     // (double distance, Rotation2d angle)
     // (Vector<N2> vector)
     // (Distance x, Distance y)
 
     if (cfg.hasPath("x")) {
-      if (cfg.getValue("x").valueType() == ConfigValueType.NUMBER) {
+      if (cfg.get("x").isNumber()) {
         double x = cfg.getDouble("x");
         double y = cfg.getDouble("y");
 
         return new Translation2d(x, y);
       }
       else {
-        Distance x = Units.distanceFrom(cfg.getConfig("x"));
-        Distance y = Units.distanceFrom(cfg.getConfig("y"));
+        Distance x = Units.distanceFrom(cfg.getObject("x"));
+        Distance y = Units.distanceFrom(cfg.getObject("y"));
 
         return new Translation2d(x, y);
       }
     }
     else if (cfg.hasPath("distance")) {
       double distance = cfg.getDouble("distance");
-      Rotation2d angle = rotation2dFrom(cfg.getConfig("angle"));
+      Rotation2d angle = rotation2dFrom(cfg.getObject("angle"));
 
       return new Translation2d(distance, angle);
     }

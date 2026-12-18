@@ -2,43 +2,43 @@ package org.team4153.core.config.fromconfig;
 
 import java.util.List;
 
-import com.typesafe.config.Config;
-import com.typesafe.config.ConfigValueType;
-
 import org.wpilib.math.geometry.*;
 import org.wpilib.math.kinematics.*;
 import org.wpilib.units.measure.Distance;
 
+import org.team4153.core.config.*;
+import org.team4153.core.config.ConfigValue.*;
+
 public class TankUtils {
-  public static DifferentialDriveOdometry odometryFrom(Config cfg) {
-    Rotation2d gyroAngle = Geometry.rotation2dFrom(cfg.getConfig("gyroAngle"));
+  public static DifferentialDriveOdometry odometryFrom(ConfigObject cfg) {
+    Rotation2d gyroAngle = Geometry.rotation2dFrom(cfg.getObject("gyroAngle"));
 
     if (cfg.hasPath("initialPose")) {
-      Pose2d initialPose = Geometry.pose2dFrom(cfg.getConfig("initialPose"));
+      Pose2d initialPose = Geometry.pose2dFrom(cfg.getObject("initialPose"));
 
-      if (cfg.getValue("leftDistance").valueType() == ConfigValueType.NUMBER) {
+      if (cfg.get("leftDistance").isNumber()) {
         double leftDistance = cfg.getDouble("leftDistance");
         double rightDistance = cfg.getDouble("rightDistance");
 
         return new DifferentialDriveOdometry(gyroAngle, leftDistance, rightDistance, initialPose);
       }
       else {
-        Distance leftDistance = Units.distanceFrom(cfg.getConfig("leftDistance"));
-        Distance rightDistance = Units.distanceFrom(cfg.getConfig("rightDistance"));
+        Distance leftDistance = Units.distanceFrom(cfg.getObject("leftDistance"));
+        Distance rightDistance = Units.distanceFrom(cfg.getObject("rightDistance"));
 
         return new DifferentialDriveOdometry(gyroAngle, leftDistance, rightDistance, initialPose);
       }
     }
     else {
-      if (cfg.getValue("leftDistance").valueType() == ConfigValueType.NUMBER) {
+      if (cfg.get("leftDistance").isNumber()) {
         double leftDistance = cfg.getDouble("leftDistance");
         double rightDistance = cfg.getDouble("rightDistance");
 
         return new DifferentialDriveOdometry(gyroAngle, leftDistance, rightDistance);
       }
       else {
-        Distance leftDistance = Units.distanceFrom(cfg.getConfig("leftDistance"));
-        Distance rightDistance = Units.distanceFrom(cfg.getConfig("rightDistance"));
+        Distance leftDistance = Units.distanceFrom(cfg.getObject("leftDistance"));
+        Distance rightDistance = Units.distanceFrom(cfg.getObject("rightDistance"));
 
         return new DifferentialDriveOdometry(gyroAngle, leftDistance, rightDistance);
       }
@@ -46,12 +46,12 @@ public class TankUtils {
   }
 
 
-  public static DifferentialDriveKinematics kinematicsFrom(Config cfg) {
-    if (cfg.getValue("trackWidth").valueType() == ConfigValueType.NUMBER) {
+  public static DifferentialDriveKinematics kinematicsFrom(ConfigObject cfg) {
+    if (cfg.get("trackWidth").isNumber()) {
       return new DifferentialDriveKinematics(cfg.getDouble("trackWidth"));
     }
 
-    Distance trackWidth = Units.distanceFrom(cfg.getConfig("trackWidth"));
+    Distance trackWidth = Units.distanceFrom(cfg.getObject("trackWidth"));
 
     return new DifferentialDriveKinematics(trackWidth);
   }

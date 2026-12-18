@@ -1,9 +1,8 @@
 package org.team4153.core.hardware.impl.input;
 
-import com.typesafe.config.Config;
-
 import org.wpilib.driverstation.XboxController;
 
+import org.team4153.core.config.ConfigValue.ConfigObject;
 import org.team4153.core.hardware.Controller;
 import org.team4153.core.mechanisms.input.InputSource;
 
@@ -17,7 +16,7 @@ public class XboxInputSource implements InputSource, Controller {
 	public final XboxController controller;
 
 
-	public XboxInputSource(Config config) {
+	public XboxInputSource(ConfigObject config) {
 		this.id = config.getInt("id");
 		this.port = config.getInt("port");
 		this.name = config.getString("name");

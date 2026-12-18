@@ -3,8 +3,6 @@ package org.team4153.core.hardware.impl.input;
 import java.util.EnumSet;
 import java.util.Objects;
 
-import com.typesafe.config.Config;
-
 import org.wpilib.event.BooleanEvent;
 import org.wpilib.event.EventLoop;
 import org.wpilib.driverstation.DriverStation;
@@ -15,6 +13,7 @@ import org.wpilib.telemetry.TelemetryLoggable;
 import org.wpilib.telemetry.TelemetryTable;
 import org.wpilib.util.UsageReporting;
 
+import org.team4153.core.config.ConfigValue.ConfigObject;
 import org.team4153.core.hardware.Controller;
 import org.team4153.core.mechanisms.input.InputSource;
 
@@ -100,7 +99,7 @@ public class Ps3InputSource
 
 
 
-  public Ps3InputSource(Config config) {
+  public Ps3InputSource(ConfigObject config) {
     this(
       config.getInt("id"),
       config.getString("name"),

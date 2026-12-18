@@ -10,13 +10,12 @@ package org.team4153.core.hardware.impl.motor;
 //import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 //import com.revrobotics.spark.config.SparkMaxConfig;
 
-import com.typesafe.config.Config;
-
 import org.wpilib.drivers.motor.PWMSparkMax;
 //import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.math.geometry.Rotation2d;
 //import org.wpilib.wpilibj.smartdashboard.SmartDashboard;
 
+import org.team4153.core.config.ConfigValue.ConfigObject;
 import org.team4153.core.hardware.Motor;
 import org.team4153.core.hardware.MotorFeedback;
 import org.team4153.core.util.MathUtils;
@@ -32,7 +31,7 @@ public class PWMSparkMaxMotor extends PWMSparkMax implements Motor {
 
   //protected final Encoder encoderOverride;
 
-  public PWMSparkMaxMotor(Config self) {
+  public PWMSparkMaxMotor(ConfigObject self) {
     this(
       self.getInt("channel"),
       self.getInt("id"),

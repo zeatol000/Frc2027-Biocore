@@ -85,10 +85,10 @@ public abstract class DrivetrainAPI<
     return switch (type) {
       case "tank" -> new TankDrivetrainAPI(
         TankUtils.odometryFrom(
-          Conf.config.getConfig("drivetrain.odometry")
+          Conf.config.getObject("drivetrain.odometry")
         ),
         TankUtils.kinematicsFrom(
-          Conf.config.getConfig("drivetrain.odometry.kinematics")
+          Conf.config.getObject("drivetrain.odometry.kinematics")
         ),
         () -> -inputs.leftY(),
         () -> -inputs.rightY(),
@@ -97,10 +97,10 @@ public abstract class DrivetrainAPI<
 
       case "swerve" -> new SwerveDrivetrainAPI(
         SwerveUtils.odometryFrom(
-          Conf.config.getConfig("drivetrain.odometry")
+          Conf.config.getObject("drivetrain.odometry")
         ),
         SwerveUtils.kinematicsFrom(
-          Conf.config.getConfigList("drivetrain.odometry.kinematics")
+          Conf.config.getList("drivetrain.odometry.kinematics")
         ),
         () -> -inputs.leftX(),
         () -> -inputs.leftY(),

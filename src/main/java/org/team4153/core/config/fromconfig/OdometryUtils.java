@@ -1,15 +1,13 @@
 package org.team4153.core.config.fromconfig;
 
-import com.typesafe.config.Config;
-
 import org.wpilib.math.geometry.*;
 import org.wpilib.math.kinematics.*;
 
+import org.team4153.core.config.*;
+import org.team4153.core.config.ConfigValue.*;
+
 public class OdometryUtils {
-  //if (cfg.getValue("initialPose").valueType() != ConfigValueType.STRING)
-
-
-  public static Odometry<?> odometryFrom(Config cfg) {
+  public static Odometry<?> odometryFrom(ConfigObject cfg) {
     return switch (cfg.getString("class").toLowerCase()) {
       case "twodeadwheel" -> null;
       case "swerve" -> SwerveUtils.odometryFrom(cfg);
@@ -20,7 +18,7 @@ public class OdometryUtils {
   }
 
 
-  public static <T> Odometry3d<T> odometry3dFrom(Config cfg) {
-    return null;
-  }
+  //public static <T> Odometry3d<T> odometry3dFrom(ConfigObject cfg) {
+  //  return null;
+  //}
 }

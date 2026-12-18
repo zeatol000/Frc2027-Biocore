@@ -1,9 +1,9 @@
 package org.team4153.core.hardware;
 
-import com.typesafe.config.Config;
-import com.typesafe.config.ConfigException;
 
+import org.team4153.core.config.ConfigValue.ConfigObject;
 import org.team4153.core.config.Prelog;
+import org.team4153.core.config.impl.ConfigException;
 import org.team4153.core.hardware.impl.input.*;
 import org.team4153.core.util.SDLController;
 
@@ -33,7 +33,7 @@ public interface Controller
 
 
 	/** Internal method for assembling motors by config */
-	static Controller unsafeMakeController(Config self) {
+	static Controller unsafeMakeController(ConfigObject self) {
 		String cls = self.getString("class").trim().toLowerCase();
 
 		return switch (cls) {
@@ -43,7 +43,7 @@ public interface Controller
 			default -> {
 				String msg = "Unknown controller type: "+cls+"\nCannot continue execution";
 				Prelog.error(msg);
-				throw new ConfigException.Generic(msg);
+				throw new ConfigException.Other(msg);
 			}
 		};
 

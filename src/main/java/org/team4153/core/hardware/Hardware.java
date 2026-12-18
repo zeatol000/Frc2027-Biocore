@@ -1,9 +1,8 @@
 package org.team4153.core.hardware;
 
-import com.typesafe.config.Config;
-import com.typesafe.config.ConfigException;
-
 import org.team4153.core.config.Conf;
+import org.team4153.core.config.ConfigValue.ConfigObject;
+import org.team4153.core.config.impl.ConfigException;
 import org.team4153.core.config.Prelog;
 import org.team4153.core.hardware.Motor;
 
@@ -37,7 +36,7 @@ public interface Hardware {
 	Hardware[] hardware = new Hardware[Conf.hardwareArraySize];
 
 
-	static void unsafeMakeHardware(Config cfg) {
+	static void unsafeMakeHardware(ConfigObject cfg) {
 		int id = cfg.getInt("id");
 
     if (id < 0 || id >= hardware.length) {
@@ -48,13 +47,13 @@ public interface Hardware {
         "\nCannot continue execution!!";
 
       Prelog.error(msg);
-      throw new ConfigException.Generic(msg);
+      throw new ConfigException.Other(msg);
     }
 
 		if (hardware[id] != null) {
 			String msg = "Conflicting hardware IDs: "+id+"\nCannot continue execution!!";
 			Prelog.error(msg);
-			throw new ConfigException.Generic(msg);
+			throw new ConfigException.Other(msg);
 		}
 
 		String type = cfg.getString("type").trim().toLowerCase();

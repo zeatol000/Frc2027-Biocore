@@ -10,12 +10,11 @@ import com.revrobotics.util.CANPorts;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 import com.revrobotics.spark.config.SparkMaxConfig;
 
-import com.typesafe.config.Config;
-
 import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.math.geometry.Rotation2d;
 //import org.wpilib.wpilibj.smartdashboard.SmartDashboard;
 
+import org.team4153.core.config.ConfigValue.ConfigObject;
 import org.team4153.core.hardware.CAN;
 import org.team4153.core.hardware.Motor;
 import org.team4153.core.hardware.MotorFeedback;
@@ -40,7 +39,7 @@ public class SparkMaxMotor extends SparkMax implements Motor, CAN<SparkMaxMotor>
 	public final SparkLowLevel.MotorType sparkType;
 	protected final SparkClosedLoopController controller;
 
-	public SparkMaxMotor(Config self) {
+	public SparkMaxMotor(ConfigObject self) {
 		this(
 			(byte) self.getInt("nodeId"),
 			CANPorts.fromBusId(self.getInt("canPort")),

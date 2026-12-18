@@ -11,15 +11,13 @@ import java.util.Set;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
-import com.typesafe.config.Config;
-import com.typesafe.config.ConfigValueType;
-
 import org.wpilib.command3.Coroutine;
 import org.wpilib.command3.Command;
 import org.wpilib.command3.Scheduler;
 import org.wpilib.command3.Mechanism;
 
 import org.team4153.core.config.Conf;
+import org.team4153.core.config.ConfigValue.*;
 import static org.team4153.core.config.Prelog.format;
 import static org.team4153.core.config.Prelog.now;
 
@@ -30,10 +28,9 @@ import static org.team4153.core.config.Prelog.now;
  */
 public class Log implements Command {
 	static {
-		Config c = Conf.config;
+		ConfigObject c = Conf.config;
 
-		if (!c.hasPath("logging.mode") ||
-			c.getValue("logging.mode").valueType() != ConfigValueType.STRING) {
+		if (!c.hasPath("logging.mode") || !c.get("logging.mode").isString()) {
 			logLevel = LogLevel.match;
 		}
 		else {
@@ -43,8 +40,7 @@ public class Log implements Command {
 		}
 
 
-		if (!c.hasPath("logging.file") ||
-			c.getValue("logging.file").valueType() != ConfigValueType.STRING) {
+		if (!c.hasPath("logging.file") || !c.get("logging.file").isString()) {
 			logFile = null;
 		}
 		else {
@@ -59,8 +55,7 @@ public class Log implements Command {
 		}
 
 
-		if (!c.hasPath("logging.stack") ||
-			c.getValue("logging.stack").valueType() != ConfigValueType.NUMBER) {
+		if (!c.hasPath("logging.stack") || !c.get("logging.stack").isNumber()) {
 			maxStack = c.getInt("logging.stack");
 		}
 		else {

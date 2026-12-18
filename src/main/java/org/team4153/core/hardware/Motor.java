@@ -1,10 +1,9 @@
 package org.team4153.core.hardware;
 
-import com.typesafe.config.Config;
-import com.typesafe.config.ConfigException;
-
 import org.wpilib.math.geometry.Rotation2d;
 
+import org.team4153.core.config.ConfigValue.ConfigObject;
+import org.team4153.core.config.impl.ConfigException;
 import org.team4153.core.hardware.impl.motor.SparkMaxMotor;
 import org.team4153.core.hardware.impl.motor.PWMSparkMaxMotor;
 import org.team4153.core.config.Prelog;
@@ -29,7 +28,7 @@ public interface Motor extends Hardware, Output<Motor> {
 
 
 	/** Internal method for assembling motors by config */
-	static Motor unsafeMakeMotor(Config self) {
+	static Motor unsafeMakeMotor(ConfigObject self) {
 		String cls = self.getString("class").trim().toLowerCase();
 
 		return switch (cls) {
@@ -39,7 +38,7 @@ public interface Motor extends Hardware, Output<Motor> {
 			default -> {
 				String msg = "Unknown motor type: "+cls+"\nCannot continue execution";
 				Prelog.error(msg);
-				throw new ConfigException.Generic(msg);
+				throw new ConfigException.Other(msg);
 			}
 		};
 

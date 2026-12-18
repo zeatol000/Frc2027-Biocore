@@ -3,6 +3,7 @@ package org.team4153.core.mechanisms.drivetrain;
 import org.wpilib.math.kinematics.*;
 
 import org.team4153.core.config.Conf;
+import org.team4153.core.config.ConfigValue.*;
 import org.team4153.core.hardware.Hardware;
 import org.team4153.core.hardware.Motor;
 
@@ -33,18 +34,22 @@ public class TankDrivetrainHW extends DrivetrainHW<
       : 4 * Math.PI;
 
 
-    var leftCfg = c.getIntList("drivetrain.left");
-    var rightCfg = c.getIntList("drivetrain.right");
+    var leftCfg = c.getList("drivetrain.left");
+    var rightCfg = c.getList("drivetrain.right");
 
     var left = new Motor[leftCfg.size()];
     var right = new Motor[rightCfg.size()];
 
     for (int i = 0; i < leftCfg.size(); i++) {
-      left[i] = (Motor) h[leftCfg.get(i)];
+      if (leftCfg.get(i) instanceof ConfigNumber cn) {
+        left[i] = (Motor) h[cn.intValue()];
+      }
     }
 
     for (int i = 0; i < rightCfg.size(); i++) {
-      right[i] = (Motor) h[rightCfg.get(i)];
+      if (rightCfg.get(i) instanceof ConfigNumber cn) {
+        right[i] = (Motor) h[cn.intValue()];
+      }
     }
 
     this(max, maxRot, left, right);
